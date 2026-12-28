@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Happy New Year 2027</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600&family=JetBrains+Mono:wght@600&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;overflow:hidden;background:#062a33;color:#fff;font:18px/1.5 Outfit,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation}
+main{position:relative;pointer-events:none;text-align:center;padding:clamp(28px,6vh,64px) 20px 0;max-width:820px;margin:auto;text-shadow:0 2px 14px #062a33}
+h1{font:800 clamp(30px,5.6vw,56px)/1.08 Unbounded,system-ui,sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1.big{font-size:clamp(90px,17vh,150px);line-height:1}
+p{margin:14px auto 0;max-width:46ch;text-wrap:balance}
+button{pointer-events:auto;margin-top:20px;min-height:54px;padding:0 30px;border:0;border-radius:12px;background:#ff8a66;color:#2a0f08;font:600 19px Outfit,system-ui,sans-serif;cursor:pointer}button:hover{background:#ffa88c}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+pre{display:inline-block;text-align:left;margin:16px auto 0;padding:12px 18px;border-radius:12px;background:#03171d;border:1px solid #2b6a70;font:600 clamp(14px,2vw,18px)/1.55 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:#ffe0a3;text-shadow:none;white-space:pre}
+pre::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:2px;vertical-align:-.18em;background:#ff8a66}
+b{display:block;font-weight:600}#b.again{position:fixed;left:50%;transform:translateX(-50%);bottom:2.5vh;margin:0;min-height:46px;padding:0 24px;font-size:17px;white-space:nowrap}
+main{padding-top:clamp(22px,4.500vh,56px)}
+@media(min-width:700px){#m{max-width:none;font-size:20px}#m b{display:inline;margin-left:.6em}pre{font-size:16px}}
+[hidden]{display:none!important}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main><div aria-live="polite"><h1 id="h">Srinath, 2027 is ready to deploy</h1><p id="p">All tests passed. It only needs your approval.</p></div><pre id="q" hidden></pre><div aria-live="polite"><p id="m" hidden>If 2027 gives me only one good thing, I hope it’s more time with you ❤️<b>- Nikky 💕</b></p></div><button id="b" type="button">Deploy 2027</button></main>
+<script>{
+const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d'),base=document.createElement('canvas'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F={0:'01110100011000110001100011000101110',2:'01110100010000100010001000100011111',6:'01110100001000011110100011000101110',7:'11111000010001000100001000010000100'};
+const cols=['#ff8a66','#ffe0a3','#7fe3dc','#ffffff','#ff5f7a'];
+let W,H,D,water,T=[],parts=[],rockets=[],done=false,busy=false,flip=0,next=0,last=0,nextHeart=0,side=false,love=false;
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;for(const k of[c,base]){k.width=W*D;k.height=H*D}
+ water=H*.88;const q=base.getContext('2d'),r=rnd(27);q.setTransform(D,0,0,D,0,0);
+ let s=q.createLinearGradient(0,0,0,water);s.addColorStop(0,'#04202a');s.addColorStop(.6,'#0d5058');s.addColorStop(1,'#e98364');q.fillStyle=s;q.fillRect(0,0,W,H);
+ q.fillStyle='#fff';for(let i=0;i<90;i++){q.globalAlpha=.2+r()*.6;q.fillRect(r()*W,r()*H*.45,1.500,1.500)}q.globalAlpha=1;
+ for(const[col,h,w]of[['#2f6c6d',.24,46],['#164a52',.17,58]])for(let x=-20;x<W;){const bw=w*(.6+r()*.7),bh=H*h*(.45+r()*.75);q.fillStyle=col;q.fillRect(x,water-bh,bw+1,bh);if(r()>.75)q.fillRect(x+bw/2-1.500,water-bh-26,3,26);q.fillStyle='#ffd9a0';q.globalAlpha=.45;for(let y=water-bh+10;y<water-10;y+=13)for(let u=x+7;u<x+bw-7;u+=11)if(r()>.8)q.fillRect(u,y,4,5);q.globalAlpha=1;x+=bw}
+ // four towers, each carrying one digit in its windows
+ const u=Math.min(Math.min(W*.95,860)/31,H*.41/(16*1.2)),v=u*1.2,x0=(W-31*u)/2;T=[];
+ [13,15,14,16].forEach((n,i)=>{const x=x0+i*8*u,y=water-n*v-u*.5;q.fillStyle='#07272f';q.fillRect(x,y,7*u,water-y);q.fillStyle='#0c3841';q.fillRect(x,y,7*u,u*.28);if(i%2){q.fillStyle='#07272f';q.fillRect(x+3.300*u,y-u*2.600,u*.4,u*2.600)}
+  for(let a=9;a<n;a++)for(let b=0;b<7;b++){q.fillStyle=r()>.72?'#a8835a':'#0f3d46';q.fillRect(x+b*u+u*.18,y+u*.5+a*v+v*.14,u*.64,v*.66)}T.push({x,y:y+u*.5,u,v})});
+ s=q.createLinearGradient(0,water,0,H);s.addColorStop(0,'#c06e58');s.addColorStop(1,'#07313a');q.fillStyle=s;q.fillRect(0,water,W,H);q.fillStyle='#ffd9a0';for(let i=0;i<70;i++){q.globalAlpha=.1+r()*.25;q.fillRect(r()*W,water+4+r()*(H-water),14+r()*50,1.500)}q.globalAlpha=1}
+function digits(){[2,0,2].concat(6).forEach((d,i)=>{const t=T[i];for(let a=0;a<9;a++)for(let b=0;b<7;b++){const k=(a-1)*5+b-1,inn=a>0&&a<8&&b>0&&b<6;const n=i===3&&inn&&k/35<flip?7:d,on=inn&&F[n][k]==='1';g.fillStyle=on?(flip>=1?'#fff0c2':'#ffc98a'):'#0f3d46';g.fillRect(t.x+b*t.u+t.u*.14,t.y+a*t.v+t.v*.1,t.u*.72,t.v*.76)}})}
+function burst(x,y){const col=cols[Math.random()*cols.length|0],n=70,sp=Math.min(W,H)*(.22+Math.random()*.14);for(let i=0;i<n;i++){const a=i/n*6.283,s=sp*(i%3?1:.6)*(.9+Math.random()*.2);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,col:i%3?col:'#fff'})}if(parts.length>1100)parts.splice(0,parts.length-1100)}
+function heart(x,y){const sp=Math.min(W,H)*(.2+Math.random()*.1),col=['#ff5f7a','#ff8fa3','#ff3d62'][Math.random()*3|0];for(let i=0;i<110;i++){const a=i/110*6.283;parts.push({x,y,vx:Math.pow(Math.sin(a),3)*sp,vy:-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/16*sp,l:1.5,col})}}
+function launch(x,y,h){rockets.push({x,y:water,ty:y,h})}
+function frame(t){const dt=Math.min((t-last)/1000||0,.04);last=t;g.setTransform(1,0,0,1,0,0);g.drawImage(base,0,0);g.setTransform(D,0,0,D,0,0);
+ if(done&&!calm&&t>next){launch(W*(.08+Math.random()*.84),H*(.1+Math.random()*.32));next=t+900+Math.random()*900}
+ if(love&&!calm&&t>nextHeart){side=!side;const o=W>700?.1+Math.random()*.1:.2+Math.random()*.16;launch(W*(side?o:1-o),H*(W>700?.24+Math.random()*.2:.44+Math.random()*.08),true);nextHeart=t+2000}
+ g.lineCap='round';g.fillStyle='#ffe0a3';rockets=rockets.filter(r=>{r.y-=H*1.100*dt;g.globalAlpha=.9;g.fillRect(r.x-1.500,r.y,3,16);if(r.y<=r.ty){r.h?heart(r.x,r.ty):burst(r.x,r.ty);return false}return true});
+ const k=Math.pow(.22,dt);parts=parts.filter(p=>{p.vx*=k;p.vy=p.vy*k+46*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*.55;if(p.l<=0)return false;g.strokeStyle=p.col;g.globalAlpha=Math.min(1,p.l);g.lineWidth=2.400;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*.07-.1,p.y-p.vy*.07);g.stroke();const m=water+(water-p.y)*.16;if(m<H){g.globalAlpha=p.l*.3;g.fillStyle=p.col;g.fillRect(p.x-5,m,10,1.500)}return true});
+ g.globalAlpha=1;if(done&&flip<1)flip=Math.min(1,flip+dt*1.200);digits();requestAnimationFrame(frame)}
+const SQL='SELECT *\nFROM my_2027 AS me\nINNER JOIN your_2027 AS you\n  ON me.wish = you.wish;';
+// type the query, leave time to read it, then show the message and start the hearts
+function type(){const q=$('q');q.hidden=false;let n=calm?SQL.length:0;const step=()=>{q.textContent=SQL.slice(0,n);if(n++<SQL.length)return setTimeout(step,SQL[n-2]==='\n'?120:28);setTimeout(()=>{$('m').hidden=false;busy=false;love=true;nextHeart=performance.now()+600;if(calm)heart(W*.5,H*.55);const b=$('b');b.className='again';b.textContent='Play it again';b.hidden=false},300)};step()}
+function go(){if(busy)return;busy=true;done=love=false;$('q').hidden=$('m').hidden=true;$('q').textContent='';flip=0;parts=[];$('b').hidden=true;$('p').hidden=true;$('h').className='big';let n=3;const tick=()=>{if(n){$('h').textContent=n--;setTimeout(tick,900);return}
+ done=true;$('h').className='';$('h').textContent='Happy New Year, Srinath!';setTimeout(type,500);
+ for(let i=0;i<(calm?3:5);i++)calm?burst(W*(.2+i*.3),H*.32):setTimeout(()=>launch(W*(.12+i*.19),H*(.14+(i%2)*.14)),i*140)};tick()}
+$('b').addEventListener('click',go);c.addEventListener('pointerdown',e=>{if(done&&e.clientY<water)launch(e.clientX,e.clientY,love)});
+addEventListener('resize',size);size();requestAnimationFrame(frame);
+}</script></body></html>
